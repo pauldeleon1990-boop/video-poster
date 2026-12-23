@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>TikTok connected - My video poster</title>
+<style>
+body{font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:3rem 1.25rem;color:#1d2430;background:#fff}
+textarea{width:100%;box-sizing:border-box;height:7rem;font:14px/1.5 monospace;padding:.6rem}
+button{font:inherit;padding:.5rem 1.1rem;margin-top:.6rem;cursor:pointer}
+@media(prefers-color-scheme:dark){body{color:#e4e8ef;background:#14181f}}
+</style>
+</head>
+<body>
+<h1>TikTok login</h1>
+<p id="msg">Copy this address into the "Redirected address" box of the Connect TikTok form in n8n. Do it straight away, and don't share it: it contains a one-time login code.</p>
+<textarea id="address" readonly aria-label="Redirected address"></textarea>
+<button id="copy">Copy address</button>
+<p>This page sends nothing anywhere. It only shows the address your browser is on.</p>
+<script>
+var box = document.getElementById('address'), btn = document.getElementById('copy');
+if (/[?&]code=/.test(location.search)) box.value = location.href;
+else { document.getElementById('msg').textContent = 'No login code found. Start again from the TikTok approval link.'; box.hidden = btn.hidden = true; }
+btn.onclick = function () {
+  box.select();
+  navigator.clipboard.writeText(box.value).then(function () { btn.textContent = 'Copied'; }, function () { btn.textContent = 'Press Ctrl+C to copy'; });
+};
+</script>
+</body>
+</html>
